@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKautodyamics | Verified Used Cars</title>
+<meta name="description" content="PKautodynamics - inspected, verified used cars with transparent pricing, easy finance and test drives.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#14181f; --muted:#5d6675; --line:#e3e6eb;
+    --brand:#e63b19; --brand-dark:#c12f12; --navy:#0f1b2d; --ok:#14804a; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  .container{width:min(1180px,100% - 32px);margin-inline:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:10px;border:0;font-weight:600;font-size:15px;cursor:pointer;transition:.15s}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-wa{background:#1fa855;color:#fff}
+  .btn-wa:hover{background:#188a45}
+  .btn-sm{padding:8px 14px;font-size:14px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .logo span{color:var(--brand)}
+  nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:15px;color:var(--muted)}
+  nav ul a:hover{color:var(--ink)}
+  .menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy),#1d3557);color:#fff;padding:70px 0 90px}
+  .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-1px;max-width:700px}
+  .hero h1 em{font-style:normal;color:#ff7a59}
+  .hero p{margin-top:16px;max-width:560px;color:#c8d2e3;font-size:18px}
+  .search-box{margin-top:34px;background:#fff;color:var(--ink);padding:14px;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  select,input,textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--brand)}
+  .quick{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);color:#fff;background:transparent;cursor:pointer;font-size:14px}
+  .chip:hover{background:rgba(255,255,255,.12)}
+
+  /* Trust strip */
+  .trust{margin-top:-40px;position:relative;z-index:2}
+  .trust-grid{background:var(--card);border-radius:var(--radius);box-shadow:0 8px 30px rgba(20,24,31,.08);display:grid;grid-template-columns:repeat(4,1fr)}
+  .trust-item{padding:22px;border-right:1px solid var(--line)}
+  .trust-item:last-child{border:0}
+  .trust-item b{display:block;font-size:26px;color:var(--brand)}
+  .trust-item span{color:var(--muted);font-size:14px}
+
+  section{padding:70px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .section-head h2{font-size:32px;letter-spacing:-.5px}
+  .section-head p{color:var(--muted)}
+
+  /* Filters */
+  .filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:10px;margin-bottom:24px}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+  .check input{width:auto}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+  .car{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .car:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,24,31,.1)}
+  .car-img{position:relative;aspect-ratio:16/10;cursor:pointer;background:#e9edf2}
+  .badge{position:absolute;left:10px;top:10px;background:var(--ok);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .badge.reserved{background:#b7791f}
+  .heart{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .car-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .car h3{font-size:18px}
+  .specs{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13.5px}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:6px}
+  .price{font-size:22px;font-weight:800}
+  .emi{font-size:13px;color:var(--muted)}
+  .car-actions{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .car-actions .btn{flex:1}
+  .cmp{font-size:13px;display:flex;gap:5px;align-items:center;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .cmp input{width:auto}
+  .empty{text-align:center;padding:50px;color:var(--muted);grid-column:1/-1}
+
+  /* Compare bar */
+  .compare-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.25s}
+  .compare-bar.show{transform:translateX(-50%) translateY(0)}
+
+  /* Why us */
+  .why{background:var(--card)}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .why-card{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+  .why-card .ic{width:44px;height:44px;border-radius:12px;background:#ffe9e3;color:var(--brand);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+  .why-card p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* Two-column tools */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .panel h3{font-size:22px;margin-bottom:4px}
+  .panel .sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid .full{grid-column:1/-1}
+  label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+  .emi-result{margin-top:16px;background:var(--bg);border-radius:12px;padding:16px;text-align:center}
+  .emi-result b{display:block;font-size:32px;color:var(--brand)}
+  input[type=range]{padding:0;accent-color:var(--brand)}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .stars{color:#f5a623;letter-spacing:2px}
+  .review p{margin:8px 0 12px;color:#333}
+  .review small{color:var(--muted)}
+
+  /* Contact */
+  .contact{background:var(--navy);color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .contact p{color:#c8d2e3}
+  .contact ul{list-style:none;margin-top:18px;display:grid;gap:10px;color:#dbe3f0}
+  .contact .panel{color:var(--ink)}
+  footer{background:#0a1320;color:#8e9bb0;padding:22px 0;font-size:14px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(10,19,32,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:18px;width:min(900px,100%);max-height:92vh;overflow:auto;position:relative}
+  .close{position:absolute;right:14px;top:12px;background:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .detail{display:grid;grid-template-columns:1.1fr 1fr}
+  .detail .pic{background:#e9edf2;min-height:260px}
+  .detail .info{padding:26px;display:flex;flex-direction:column;gap:12px}
+  .detail h2{font-size:26px}
+  .spec-table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .spec-table td{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .spec-table td:first-child{color:var(--muted);width:45%}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}
+  .checklist span::before{content:"✔ ";color:var(--ok);font-weight:700}
+  .cmp-wrap{padding:26px;overflow:auto}
+  .cmp-table{width:100%;border-collapse:collapse;min-width:520px}
+  .cmp-table th,.cmp-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}
+  .cmp-table th{background:var(--bg)}
+  .toast{position:fixed;top:80px;right:16px;background:var(--ok);color:#fff;padding:12px 18px;border-radius:10px;z-index:200;display:none;font-weight:600}
+
+  @media(max-width:900px){
+    nav ul{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:16px;gap:14px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .menu-btn{display:block}
+    .search-box{grid-template-columns:1fr 1fr}
+    .search-box .btn{grid-column:1/-1}
+    .trust-grid{grid-template-columns:1fr 1fr}
+    .trust-item:nth-child(2){border-right:0}
+    .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .filters{grid-template-columns:1fr 1fr}
+    .filters input[type=search]{grid-column:1/-1}
+    .two,.contact-grid,.detail{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">PK<span>autodynamics</span></a>
+    <nav>
+      <ul id="navlinks">
+        <li><a href="#inventory">Inventory</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#finance">Finance</a></li>
+        <li><a href="#sell">Sell Your Car</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-wa btn-sm" id="waTop" target="_blank" rel="noopener">WhatsApp Us</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <h1>Used cars you can <em>actually trust.</em></h1>
+      <p>Every PKautodynamics car comes with a verified inspection report, real photos and transparent pricing. No surprises after you buy.</p>
+      <div class="search-box">
+        <select id="hBrand"><option value="">Any brand</option></select>
+        <select id="hBudget">
+          <option value="">Any budget</option>
+          <option value="300000">Under ₹3 Lakh</option>
+          <option value="600000">Under ₹6 Lakh</option>
+          <option value="1000000">Under ₹10 Lakh</option>
+          <option value="2000000">Under ₹20 Lakh</option>
+        </select>
+        <select id="hFuel">
+          <option value="">Any fuel</option>
+          <option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option>
+        </select>
+        <select id="hBody">
+          <option value="">Any body type</option>
+          <option>Hatchback</option><option>Sedan</option><option>SUV</option><option>MUV</option>
+        </select>
+        <button class="btn btn-primary" id="hSearch">Search Cars</button>
+      </div>
+      <div class="quick">
+        <button class="chip" data-quick="budget:300000">Under ₹3L</button>
+        <button class="chip" data-quick="body:SUV">Family SUVs</button>
+        <button class="chip" data-quick="fuel:Diesel">Diesel</button>
+        <button class="chip" data-quick="trans:Automatic">Automatics</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="trust container">
+    <div class="trust-grid">
+      <div class="trust-item"><b>150+</b><span>Point inspection on every car</span></div>
+      <div class="trust-item"><b>7 Days</b><span>Money-back inspection window</span></div>
+      <div class="trust-item"><b>100%</b><span>Clear papers &amp; RC transfer</span></div>
+      <div class="trust-item"><b>Easy EMI</b><span>Finance in 24 hours</span></div>
+    </div>
+  </div>
+
+  <!-- INVENTORY -->
+  <section id="inventory">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Our Inventory</h2>
+          <p id="resultCount"></p>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="search" id="fText" placeholder="Search brand or model...">
+        <select id="fBrand"><option value="">All brands</option></select>
+        <select id="fFuel">
+          <option value="">All fuels</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option>
+        </select>
+        <select id="fTrans">
+          <option value="">Any transmission</option><option>Manual</option><option>Automatic</option>
+        </select>
+        <select id="fSort">
+          <option value="new">Newest first</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="km">Lowest kilometers</option>
+        </select>
+        <label class="check"><input type="checkbox" id="fWish"> Wishlist only</label>
+      </div>
+      <div class="grid" id="carGrid"></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-head"><div><h2>Why buy from PKautodynamics</h2><p>We fix the biggest problem in used cars: trust.</p></div></div>
+      <div class="why-grid">
+        <div class="why-card"><div class="ic">&#128203;</div><h3>Verified Report</h3><p>Engine, gearbox, suspension, electricals, accident and flood checks documented for each car.</p></div>
+        <div class="why-card"><div class="ic">&#128247;</div><h3>Real Photos</h3><p>Every photo is taken by us at our yard. What you see is what you get.</p></div>
+        <div class="why-card"><div class="ic">&#128176;</div><h3>Fair Price Badge</h3><p>Prices benchmarked against the market so you know you are not overpaying.</p></div>
+        <div class="why-card"><div class="ic">&#128295;</div><h3>Service Support</h3><p>Free first service and doorstep help with insurance and RC transfer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCE + SELL -->
+  <section id="finance">
+    <div class="container two">
+      <div class="panel">
+        <h3>EMI Calculator</h3>
+        <p class="sub">Plan your monthly budget before you visit.</p>
+        <label>Car price: <b id="eP">₹6,00,000</b></label>
+        <input type="range" id="emiPrice" min="100000" max="3000000" step="10000" value="600000">
+        <label style="margin-top:12px">Down payment: <b id="eD">₹1,20,000</b></label>
+        <input type="range" id="emiDown" min="0" max="1500000" step="10000" value="120000">
+        <div class="form-grid" style="margin-top:12px">
+          <div><label>Interest rate (% / year)</label><input type="number" id="emiRate" value="10" min="1" max="30" step="0.1"></div>
+          <div><label>Tenure (years)</label>
+            <select id="emiYears"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>7</option></select>
+          </div>
+        </div>
+        <div class="emi-result"><span>Estimated monthly EMI</span><b id="emiOut">-</b><small id="emiNote" style="color:var(--muted)"></small></div>
+      </div>
+
+      <div class="panel" id="sell">
+        <h3>Sell Your Car</h3>
+        <p class="sub">Tell us about your car and we will send you a quick offer on WhatsApp.</p>
+        <form id="sellForm" class="form-grid">
+          <div><label>Your name</label><input name="name" required></div>
+          <div><label>Phone</label><input name="phone" type="tel" required></div>
+          <div><label>Brand &amp; model</label><input name="car" placeholder="e.g. Hyundai i20" required></div>
+          <div><label>Year</label><input name="year" type="number" min="2000" max="2026" required></div>
+          <div><label>Kilometers driven</label><input name="km" type="number" required></div>
+          <div><label>Expected price (₹)</label><input name="price" type="number"></div>
+          <div class="full"><button class="btn btn-primary" style="width:100%" type="submit">Get My Offer</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" style="padding-top:0">
+    <div class="container">
+      <div class="section-head"><div><h2>Happy Customers</h2><p>Replace these with your real customer reviews.</p></div></div>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p>The inspection report matched the car exactly. Paperwork was done in two days. Very smooth experience.</p><small>Sample customer, Coimbatore</small></div>
+        <div class="review"><div class="stars">★★★★★</div><p>Honest pricing and no pressure. They even helped me arrange the loan and insurance.</p><small>Sample customer, Tiruppur</small></div>
+        <div class="review"><div class="stars">★★★★★</div><p>Sold my old car and bought an SUV in one visit. Highly recommended.</p><small>Sample customer, Erode</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <h2 style="font-size:32px">Visit our showroom</h2>
+        <p style="margin-top:10px">Book a test drive or ask us anything. We reply fast.</p>
+        <ul>
+          <li>&#128205; Your showroom address, City, State</li>
+          <li>&#128222; <a href="tel:+919999999999">+91 99999 99999</a></li>
+          <li>&#9993; <a href="mailto:hello@pkautodynamics.com">hello@pkautodynamics.com</a></li>
+          <li>&#128339; Mon to Sat: 9:30 AM to 7:00 PM</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Book a Test Drive</h3>
+        <p class="sub">We will confirm the slot on WhatsApp.</p>
+        <form id="driveForm" class="form-grid">
+          <div><label>Name</label><input name="name" required></div>
+          <div><label>Phone</label><input name="phone" type="tel" required></div>
+          <div><label>Car of interest</label><select name="car" id="driveCar"></select></div>
+          <div><label>Preferred date</label><input name="date" type="date" required></div>
+          <div class="full"><button class="btn btn-primary" style="width:100%" type="submit">Request Test Drive</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© <span id="yr"></span> PKautodynamics. All rights reserved.</span>
+    <span>Verified used cars, honest deals.</span>
+  </div>
+</footer>
+
+<div class="compare-bar" id="cmpBar">
+  <span id="cmpCount">0 selected</span>
+  <button class="btn btn-primary btn-sm" id="cmpGo">Compare</button>
+  <button class="btn btn-ghost btn-sm" id="cmpClear" style="color:#fff;border-color:#ffffff55">Clear</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ CONFIG: edit these ============ */
+const WHATSAPP_NUMBER = "919999999999";   // country code + number, no + or spaces
+const BUSINESS_NAME   = "PKautodynamics";
+
+/* ============ CAR DATA: replace with your real stock ============ */
+const cars = [
+  {id:1, brand:"Maruti Suzuki", model:"Swift VXI",      year:2019, km:42000, fuel:"Petrol",   trans:"Manual",    body:"Hatchback", owner:1, price:495000,  color:"#c0392b", status:"Available"},
+  {id:2, brand:"Hyundai",       model:"Creta SX",       year:2018, km:68000, fuel:"Diesel",   trans:"Manual",    body:"SUV",       owner:1, price:1050000, color:"#2c3e50", status:"Available"},
+  {id:3, brand:"Honda",         model:"City ZX",        year:2017, km:55000, fuel:"Petrol",   trans:"Automatic", body:"Sedan",     owner:2, price:780000,  color:"#7f8c8d", status:"Available"},
+  {id:4, brand:"Toyota",        model:"Innova Crysta",  year:2018, km:90000, fuel:"Diesel",   trans:"Manual",    body:"MUV",       owner:1, price:1650000, color:"#ecf0f1", status:"Reserved"},
+  {id:5, brand:"Tata",          model:"Nexon XZ+",      year:2020, km:30000, fuel:"Petrol",   trans:"Manual",    body:"SUV",       owner:1, price:850000,  color:"#2980b9", status:"Available"},
+  {id:6, brand:"Maruti Suzuki", model:"Alto 800 LXI",   year:2016, km:58000, fuel:"Petrol",   trans:"Manual",    body:"Hatchback", owner:2, price:240000,  color:"#f1c40f", status:"Available"},
+  {id:7, brand:"Hyundai",       model:"i20 Asta",       year:2019, km:37000, fuel:"Petrol",   trans:"Manual",    body:"Hatchback", owner:1, price:620000,  color:"#e67e22", status:"Available"},
+  {id:8, brand:"Mahindra",      model:"XUV500 W8",      year:2017, km:82000, fuel:"Diesel",   trans:"Manual",    body:"SUV",       owner:2, price:920000,  color:"#34495e", status:"Available"},
+  {id:9, brand:"Maruti Suzuki", model:"Dzire ZXI AMT",  year:2020, km:28000, fuel:"Petrol",   trans:"Automatic", body:"Sedan",     owner:1, price:660000,  color:"#bdc3c7", status:"Available"}
+];
+const CHECKLIST = ["Engine condition","Gearbox & clutch","Suspension & brakes","AC & electricals","Tyres condition","No flood damage","No major accident","Insurance valid","RC & papers clear","Odometer verified"];
+
+/* ============ HELPERS ============ */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+const wa  = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+function emi(principal, ratePct, years){
+  const r = ratePct/12/100, n = years*12;
+  if(principal<=0) return 0;
+  if(r===0) return principal/n;
+  return principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+}
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.style.display="block"; setTimeout(()=>t.style.display="none",2600); }
+
+/* Wishlist (localStorage with safe fallback) */
+let wishlist = [];
+try{ wishlist = JSON.parse(localStorage.getItem("pk_wish")||"[]"); }catch(e){}
+function saveWish(){ try{ localStorage.setItem("pk_wish", JSON.stringify(wishlist)); }catch(e){} }
+
+/* Placeholder car illustration (swap with real photos: <img src="photos/car1.jpg">) */
+function carSVG(color){
+  return `<svg viewBox="0 0 320 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g${color.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset="1" stop-color="#d5dce6"/></linearGradient></defs>
+    <rect width="320" height="200" fill="url(#g${color.slice(1)})"/>
+    <rect y="150" width="320" height="50" fill="#c9d1dc"/>
+    <ellipse cx="160" cy="158" rx="105" ry="8" fill="rgba(0,0,0,.18)"/>
+    <path d="M55 135 L65 108 Q72 92 92 88 L135 80 Q150 62 175 62 L215 62 Q235 66 245 88 L262 100 Q275 105 276 125 L276 138 Q276 144 270 144 L52 144 Q48 144 48 138 Z" fill="${color}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+    <path d="M145 84 L160 68 L212 68 Q226 72 232 88 Z" fill="#cfe6f5" stroke="rgba(0,0,0,.2)"/>
+    <line x1="190" y1="68" x2="190" y2="88" stroke="rgba(0,0,0,.2)"/>
+    <circle cx="98" cy="144" r="20" fill="#222"/><circle cx="98" cy="144" r="9" fill="#aab"/>
+    <circle cx="225" cy="144" r="20" fill="#222"/><circle cx="225" cy="144" r="9" fill="#aab"/>
+  </svg>`;
+}
+
+/* ============ STATE ============ */
+let compare = [];
+const state = {text:"", brand:"", fuel:"", trans:"", sort:"new", wishOnly:false, maxPrice:"", body:""};
+
+/* ============ POPULATE SELECTS ============ */
+const brands = [...new Set(cars.map(c=>c.brand))].sort();
+["#hBrand","#fBrand"].forEach(sel=>{
+  brands.forEach(b=>{ const o=document.createElement("option"); o.value=b; o.textContent=b; $(sel).appendChild(o); });
+});
+cars.forEach(c=>{ const o=document.createElement("option"); o.value=`${c.year} ${c.brand} ${c.model}`; o.textContent=o.value; $("#driveCar").appendChild(o); });
+
+/* ============ RENDER INVENTORY ============ */
+function filtered(){
+  let list = cars.filter(c=>{
+    const hay = `${c.brand} ${c.model}`.toLowerCase();
+    if(state.text && !hay.includes(state.text.toLowerCase())) return false;
+    if(state.brand && c.brand!==state.brand) return false;
+    if(state.fuel && c.fuel!==state.fuel) return false;
+    if(state.trans && c.trans!==state.trans) return false;
+    if(state.body && c.body!==state.body) return false;
+    if(state.maxPrice && c.price>Number(state.maxPrice)) return false;
+    if(state.wishOnly && !wishlist.includes(c.id)) return false;
+    return true;
+  });
+  const sorters = {
+    new:(a,b)=>b.year-a.year, low:(a,b)=>a.price-b.price,
+    high:(a,b)=>b.price-a.price, km:(a,b)=>a.km-b.km
+  };
+  return list.sort(sorters[state.sort]);
+}
+
+function render(){
+  const list = filtered();
+  $("#resultCount").textContent = `${list.length} car${list.length===1?"":"s"} available`;
+  $("#carGrid").innerHTML = list.length ? list.map(c=>`
+    <article class="car">
+      <div class="car-img" data-open="${c.id}">
+        ${carSVG(c.color)}
+        <span class="badge ${c.status==="Reserved"?"reserved":""}">${c.status==="Reserved"?"Reserved":"Verified"}</span>
+        <button class="heart" data-wish="${c.id}" aria-label="Wishlist">${wishlist.includes(c.id)?"❤️":"🤍"}</button>
+      </div>
+      <div class="car-body">
+        <h3>${c.year} ${c.brand} ${c.model}</h3>
+        <div class="specs">
+          <span>${c.km.toLocaleString("en-IN")} km</span><span>${c.fuel}</span><span>${c.trans}</span><span>${c.owner===1?"1st":"2nd"} owner</span>
+        </div>
+        <div class="price-row">
+          <span class="price">${inr(c.price)}</span>
+          <span class="emi">EMI from ${inr(Math.round(emi(c.price*0.8,10,4)))}/mo</span>
+        </div>
+        <div class="car-actions">
+          <button class="btn btn-primary btn-sm" data-open="${c.id}">View Details</button>
+          <label class="cmp"><input type="checkbox" data-cmp="${c.id}" ${compare.includes(c.id)?"checked":""}> Compare</label>
+        </div>
+      </div>
+    </article>`).join("") : `<div class="empty">No cars match your filters. Try changing them.</div>`;
+}
+
+/* ============ EVENTS: filters ============ */
+$("#fText").addEventListener("input", e=>{ state.text=e.target.value; render(); });
+$("#fBrand").addEventListener("change", e=>{ state.brand=e.target.value; render(); });
+$("#fFuel").addEventListener("change", e=>{ state.fuel=e.target.value; render(); });
+$("#fTrans").addEventListener("change", e=>{ state.trans=e.target.value; render(); });
+$("#fSort").addEventListener("change", e=>{ state.sort=e.target.value; render(); });
+$("#fWish").addEventListener("change", e=>{ state.wishOnly=e.target.checked; render(); });
+
+/* Hero search */
+$("#hSearch").addEventListener("click", ()=>{
+  state.brand=$("#hBrand").value; state.maxPrice=$("#hBudget").value;
+  state.fuel=$("#hFuel").value;   state.body=$("#hBody").value;
+  $("#fBrand").value=state.brand; $("#fFuel").value=state.fuel;
+  render(); $("#inventory").scrollIntoView();
+});
+$$(".chip").forEach(ch=>ch.addEventListener("click", ()=>{
+  const [k,v]=ch.dataset.quick.split(":");
+  Object.assign(state,{brand:"",fuel:"",trans:"",body:"",maxPrice:""});
+  if(k==="budget") state.maxPrice=v; if(k==="body") state.body=v;
+  if(k==="fuel") state.fuel=v;       if(k==="trans") state.trans=v;
+  $("#fBrand").value=""; $("#fFuel").value=state.fuel; $("#fTrans").value=state.trans;
+  render(); $("#inventory").scrollIntoView();
+}));
+
+/* Card interactions (event delegation) */
+$("#carGrid").addEventListener("click", e=>{
+  const open = e.target.closest("[data-open]");
+  const wish = e.target.closest("[data-wish]");
+  if(wish){
+    const id=Number(wish.dataset.wish);
+    wishlist = wishlist.includes(id) ? wishlist.filter(x=>x!==id) : [...wishlist,id];
+    saveWish(); render(); return;
+  }
+  if(open) openDetail(Number(open.dataset.open));
+});
+$("#carGrid").addEventListener("change", e=>{
+  if(!e.target.dataset.cmp) return;
+  const id=Number(e.target.dataset.cmp);
+  if(e.target.checked){
+    if(compare.length>=3){ e.target.checked=false; toast("You can compare up to 3 cars"); return; }
+    compare.push(id);
+  } else compare = compare.filter(x=>x!==id);
+  updateCmpBar();
+});
+function updateCmpBar(){
+  $("#cmpCount").textContent = `${compare.length} selected`;
+  $("#cmpBar").classList.toggle("show", compare.length>0);
+}
+$("#cmpClear").addEventListener("click", ()=>{ compare=[]; updateCmpBar(); render(); });
+$("#cmpGo").addEventListener("click", ()=>{
+  if(compare.length<2){ toast("Select at least 2 cars"); return; }
+  const sel = compare.map(id=>cars.find(c=>c.id===id));
+  const rows = [
+    ["Price", c=>inr(c.price)], ["Year", c=>c.year], ["Kilometers", c=>c.km.toLocaleString("en-IN")+" km"],
+    ["Fuel", c=>c.fuel], ["Transmission", c=>c.trans], ["Body type", c=>c.body],
+    ["Owner", c=>c.owner===1?"1st":"2nd"], ["EMI (4 yrs)", c=>inr(Math.round(emi(c.price*0.8,10,4)))+"/mo"]
+  ];
+  $("#modalContent").innerHTML = `<div class="cmp-wrap"><h2 style="margin-bottom:14px">Compare Cars</h2>
+    <table class="cmp-table"><tr><th></th>${sel.map(c=>`<th>${c.year} ${c.brand} ${c.model}</th>`).join("")}</tr>
+    ${rows.map(([l,f])=>`<tr><td><b>${l}</b></td>${sel.map(c=>`<td>${f(c)}</td>`).join("")}</tr>`).join("")}
+    </table></div>`;
+  $("#modal").classList.add("open");
+});
+
+/* ============ DETAIL MODAL ============ */
+function openDetail(id){
+  const c = cars.find(x=>x.id===id); if(!c) return;
+  const name = `${c.year} ${c.brand} ${c.model}`;
+  $("#modalContent").innerHTML = `
+    <div class="detail">
+      <div class="pic">${carSVG(c.color)}</div>
+      <div class="info">
+        <h2>${name}</h2>
+        <div class="price">${inr(c.price)} <span class="emi">or ${inr(Math.round(emi(c.price*0.8,10,4)))}/mo</span></div>
+        <table class="spec-table">
+          <tr><td>Kilometers</td><td>${c.km.toLocaleString("en-IN")} km</td></tr>
+          <tr><td>Fuel</td><td>${c.fuel}</td></tr>
+          <tr><td>Transmission</td><td>${c.trans}</td></tr>
+          <tr><td>Body type</td><td>${c.body}</td></tr>
+          <tr><td>Ownership</td><td>${c.owner===1?"1st":"2nd"} owner</td></tr>
+          <tr><td>Status</td><td>${c.status}</td></tr>
+        </table>
+        <b>Inspection report</b>
+        <div class="checklist">${CHECKLIST.map(i=>`<span>${i}</span>`).join("")}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Hi ${BUSINESS_NAME}, I am interested in the ${name} (${inr(c.price)}). Is it available?`)}">WhatsApp</a>
+          <button class="btn btn-primary" id="bookThis">Book Test Drive</button>
+        </div>
+      </div>
+    </div>`;
+  $("#modal").classList.add("open");
+  $("#bookThis").addEventListener("click", ()=>{
+    closeModal(); $("#driveCar").value=name; $("#contact").scrollIntoView();
+  });
+}
+function closeModal(){ $("#modal").classList.remove("open"); }
+$("#modalClose").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+/* ============ EMI CALCULATOR ============ */
+function updateEmi(){
+  const price=+$("#emiPrice").value;
+  const downEl=$("#emiDown"); downEl.max=price;
+  if(+downEl.value>price) downEl.value=price;
+  const down=+downEl.value, rate=+$("#emiRate").value||0, yrs=+$("#emiYears").value;
+  $("#eP").textContent=inr(price); $("#eD").textContent=inr(down);
+  const loan=price-down, m=emi(loan,rate,yrs);
+  $("#emiOut").textContent = inr(Math.round(m)) + " / month";
+  $("#emiNote").textContent = `Loan amount ${inr(loan)} · Total interest about ${inr(Math.max(0,Math.round(m*yrs*12-loan)))}`;
+}
+["emiPrice","emiDown","emiRate","emiYears"].forEach(id=>$("#"+id).addEventListener("input", updateEmi));
+
+/* ============ FORMS → WHATSAPP ============ */
+$("#sellForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const msg=`Hi ${BUSINESS_NAME}, I want to sell my car.\nName: ${d.name}\nPhone: ${d.phone}\nCar: ${d.car} (${d.year})\nKm driven: ${d.km}\nExpected price: ${d.price?inr(d.price):"Not sure"}`;
+  window.open(wa(msg),"_blank","noopener"); e.target.reset(); toast("Opening WhatsApp...");
+});
+$("#driveForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const msg=`Hi ${BUSINESS_NAME}, I want to book a test drive.\nName: ${d.name}\nPhone: ${d.phone}\nCar: ${d.car}\nPreferred date: ${d.date}`;
+  window.open(wa(msg),"_blank","noopener"); toast("Opening WhatsApp...");
+});
+
+/* ============ MISC ============ */
+$("#waTop").href = wa(`Hi ${BUSINESS_NAME}, I would like to know more about your cars.`);
+$("#menuBtn").addEventListener("click", ()=>$("#navlinks").classList.toggle("open"));
+$$("#navlinks a").forEach(a=>a.addEventListener("click", ()=>$("#navlinks").classList.remove("open")));
+$("#yr").textContent = new Date().getFullYear();
+$("input[name=date]").min = new Date().toISOString().split("T")[0];
+
+render(); updateEmi();
+</script>
+</body>
+</html>
